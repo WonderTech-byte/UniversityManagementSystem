@@ -1,6 +1,9 @@
 package org.sammy.service;
 
+import org.sammy.model.Department;
 import org.sammy.model.StudentModel;
+import org.sammy.repository.CourseRepo;
+import org.sammy.repository.DepartmentRepo;
 import org.sammy.repository.StudentRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -13,6 +16,10 @@ public class StudentService {
 
     @Autowired
     StudentRepo  studentRepo;
+    @Autowired
+    CourseRepo courseRepo;
+    @Autowired
+    DepartmentRepo departmentRepo;
 
     public List<StudentModel> findAll(){
         return studentRepo.findAll();
@@ -46,6 +53,18 @@ public class StudentService {
                 .map(StudentModel::getLastname)
                 .toList();
     }
+
+    public void addStudentDepartment(long studentId, String departmentId){
+        StudentModel student = studentRepo.findById(studentId)
+                .orElseThrow(() -> new RuntimeException("Student not found"));
+
+        Department department = departmentRepo.findById(departmentId)
+                .orElseThrow(() -> new RuntimeException("Department not found"));
+
+        student.setDepartment(department);
+        studentRepo.save(student);
+  }
+
 
 
 

@@ -1,5 +1,6 @@
 package org.sammy.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -21,6 +22,14 @@ public class Department {
     @OneToMany (mappedBy = "department",
         cascade = CascadeType.ALL
     )
+    @JsonBackReference
     private Set<StudentModel> students = new HashSet<StudentModel>();
+
+    @OneToMany(mappedBy = "department",
+         cascade = CascadeType.ALL
+    )
+    @JsonBackReference
+    private Set<CourseModel> courses = new HashSet<>();
+
 
 }

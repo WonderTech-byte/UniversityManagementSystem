@@ -1,5 +1,6 @@
 package org.sammy.controller;
 
+import org.sammy.model.Department;
 import org.sammy.model.StudentModel;
 import org.sammy.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,7 +10,7 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping("/students")
+@RequestMapping("/student")
 public class StudentController {
 
     @Autowired
@@ -42,9 +43,19 @@ public class StudentController {
         studentService.updateStudentInfo(student);
     }
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/{id}")
     public void deleteStudent(@PathVariable long id){
         studentService.deleteStudentById(id);
     }
 
+    @GetMapping("/id/{id}")
+    public StudentModel getStudentById(@PathVariable long id){
+        return studentService.findStudentById(id);
+    }
+
+    @PatchMapping("/{id}/department/{departmentId}")
+    public void addStudentDepartment (@PathVariable long id,
+                                      @PathVariable String departmentId){
+        studentService.addStudentDepartment(id, departmentId);
+    }
 }
