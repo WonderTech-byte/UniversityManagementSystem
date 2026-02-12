@@ -1,8 +1,9 @@
 package org.sammy.controller;
 
 
+import org.sammy.requestdto.StudentRequestDTO;
 import org.sammy.service.StudentService;
-import org.sammy.dto.StudentResponseDTO;
+import org.sammy.responsedto.StudentResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,6 +16,8 @@ public class StudentController {
     @Autowired
     StudentService  studentService;
 
+
+
     @GetMapping("/all")
     public List<StudentResponseDTO> findAll(){
         return studentService.findAll();
@@ -23,6 +26,11 @@ public class StudentController {
     @GetMapping("id/{id}")
     public StudentResponseDTO findById(@PathVariable Long id){
         return studentService.findById(id);
+    }
+
+    @PostMapping("/save")
+    public StudentResponseDTO save(@RequestBody StudentRequestDTO studentRequestDTO){
+        return studentService.createStudent(studentRequestDTO);
     }
 
     @PatchMapping("id/{id}/department/{departmentId}")
@@ -35,5 +43,16 @@ public class StudentController {
     public StudentResponseDTO addCourse(@PathVariable Long id,
                                         @PathVariable String courseId){
         return studentService.addCourse(id,courseId);
+    }
+
+    @PatchMapping("id/{id}/removeCourse/{courseId}")
+    public StudentResponseDTO removeCourse(@PathVariable Long id,
+                                           @PathVariable String courseId){
+        return studentService.removeCourse(id,courseId);
+    }
+
+    @PatchMapping("/removeDepartment/{id}")
+    public StudentResponseDTO removeDepartment(@PathVariable Long id){
+        return studentService.removeStudentDepartment(id);
     }
 }

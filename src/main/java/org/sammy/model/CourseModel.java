@@ -2,14 +2,17 @@ package org.sammy.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 
 import java.util.HashSet;
 import java.util.Set;
 
 @Entity
 @Table(name = "courses")
-@Data
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 
 public class CourseModel {
 
@@ -31,4 +34,8 @@ public class CourseModel {
     @JoinColumn(name = "department_id")
     private Department department;
 
+    @Override
+    public String toString() {
+        return "course: "+courseTitle+"\nCourse code: "+courseCode;
+    }
 }

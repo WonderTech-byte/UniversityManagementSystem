@@ -20,9 +20,7 @@ public class Department {
     @Column(nullable=false)
     private String name;
 
-    @OneToMany (mappedBy = "department",
-        cascade = CascadeType.ALL
-    )
+    @OneToMany (mappedBy = "department")
     private Set<Student> students = new HashSet<Student>();
 
     @OneToMany(mappedBy = "department",
