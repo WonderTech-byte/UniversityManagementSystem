@@ -1,6 +1,6 @@
 package org.sammy.model;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -10,6 +10,7 @@ import java.util.Set;
 @Entity
 @Data
 @Table (name = "department")
+
 public class Department {
 
     @Id
@@ -22,14 +23,23 @@ public class Department {
     @OneToMany (mappedBy = "department",
         cascade = CascadeType.ALL
     )
-    @JsonBackReference
-    private Set<StudentModel> students = new HashSet<StudentModel>();
+    private Set<Student> students = new HashSet<Student>();
 
     @OneToMany(mappedBy = "department",
          cascade = CascadeType.ALL
     )
-    @JsonBackReference
+
     private Set<CourseModel> courses = new HashSet<>();
 
+
+    @Override
+    public int hashCode() {
+        return courses.hashCode(); // courses is a Set<Course>
+    }
+
+    @Override
+    public String toString() {
+        return "Department{" + "courses=" + courses + "}";
+    }
 
 }

@@ -1,61 +1,39 @@
 package org.sammy.controller;
 
-import org.sammy.model.Department;
-import org.sammy.model.StudentModel;
+
 import org.sammy.service.StudentService;
+import org.sammy.dto.StudentResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
 
 @RestController
 @RequestMapping("/student")
 public class StudentController {
 
     @Autowired
-    private StudentService studentService;
+    StudentService  studentService;
 
     @GetMapping("/all")
-    public List<StudentModel> allStudents(){
+    public List<StudentResponseDTO> findAll(){
         return studentService.findAll();
     }
 
-    @GetMapping("/firstnames")
-    public List<String> allStudentFirstsName(){
-        System.out.println(studentService.findAll());
-        return studentService.getAllFirstNames();
+    @GetMapping("id/{id}")
+    public StudentResponseDTO findById(@PathVariable Long id){
+        return studentService.findById(id);
     }
 
-    @GetMapping("/lastnames")
-    public List<String> allStudentLastsName(){
-        System.out.println(studentService.findAll());
-        return studentService.getAllLastNames();
+    @PatchMapping("id/{id}/department/{departmentId}")
+    public StudentResponseDTO updateDepartment(@PathVariable Long id,
+                                               @PathVariable String departmentId){
+        return studentService.addStudentDepartment(id,departmentId);
     }
 
-    @PostMapping("/add")
-    public void addStudent(@RequestBody StudentModel student){
-        studentService.addStudent(student);
-    }
-
-    @PutMapping("/update")
-    public void updateStudent(@RequestParam StudentModel student){
-        studentService.updateStudentInfo(student);
-    }
-
-    @DeleteMapping("/{id}")
-    public void deleteStudent(@PathVariable long id){
-        studentService.deleteStudentById(id);
-    }
-
-    @GetMapping("/id/{id}")
-    public StudentModel getStudentById(@PathVariable long id){
-        return studentService.findStudentById(id);
-    }
-
-    @PatchMapping("/{id}/department/{departmentId}")
-    public void addStudentDepartment (@PathVariable long id,
-                                      @PathVariable String departmentId){
-        studentService.addStudentDepartment(id, departmentId);
+    @PatchMapping("id/{id}/course/{courseId}")
+    public StudentResponseDTO addCourse(@PathVariable Long id,
+                                        @PathVariable String courseId){
+        return studentService.addCourse(id,courseId);
     }
 }

@@ -1,7 +1,6 @@
 package org.sammy.model;
 
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -10,7 +9,8 @@ import java.util.Set;
 @Entity
 @Data
 @Table(name = "students")
-public class StudentModel {
+
+public class Student {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
@@ -24,7 +24,7 @@ public class StudentModel {
     @Column(nullable = false)
     private String email;
 
-    @ManyToMany
+    @ManyToMany( )
     @JoinTable(
             name = "student_courses",
             joinColumns = @JoinColumn(name = "student_id"),
@@ -37,6 +37,9 @@ public class StudentModel {
     private Department department;
 
 
+    public String toString() {
+        return firstname + " " + lastname;
+    }
 
 
 }
